@@ -1,88 +1,74 @@
-.main-container {
-  padding: 24;
-  min-height: 100%;
-  background-image: url("https://wallpapercrafter.com/desktop1/537770-light-background-Wallpaper-color-backgrounds-abstract.jpg");
-  background-repeat: repeat-x;
-  background-size: cover;
+.home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 32px;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px;
+
+  h2 {
+    margin: 0 0 16px;
+    font-size: 1.25rem;
+  }
+
+  section {
+    margin-bottom: 32px;
+  }
+
+  @media (max-width: 800px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
-.home-container {
-  display: flex;
-  color: rgb(187, 52, 52);
-  padding: 0px 80px;
-  font-size:x-large
+.create-post {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  border-radius: 8px;
+  background: #fff;
 }
 
-.textArea-container {
-  padding: 0px 80px;
-  display: inline-block;
-  position: relative;
-  width: 100%;
+.post {
+  margin-bottom: 16px;
 }
 
-.cards-container {
-  align-items: center;
-  justify-content: center;
-  margin-top: 25px;
-  padding-left: 35vh;
-}
-
-.ant-btn.ant-btn-lg {
-  font-size: 20px;
-  font-weight: 600;
-}
-
-.css-bhp9pd-MuiPaper-root-MuiCard-root {
-  width: 80%;
-  display: flex;
-  align-items: center;
-  justify-content: center ;
-  margin-bottom: 20px;
-}
-.textArea {
-  color: black;
-  display: block;
-  width: 100%;
-  margin-bottom: 07vh;
-}
-.cardMedia-container {
-  background-color: #d6c9c9;
-  height: 300px;
-  width: 70vh !important;
-  padding: 0px, 25px !important;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.ant-upload-wrapper.ant-upload-picture-card-wrapper
-  .ant-upload.ant-upload-select
-  > .ant-upload {
-  color: white;
-  
-}
-.upload-container {
-  bottom: 10px;
-  right: 100px;
-  
-}
-.ant-upload-wrapper.ant-upload-picture-card-wrapper
-  .ant-upload.ant-upload-select {
-  border: 0px;
-  font-size: 20px;
-  font-weight: 600;
-}
-.title-container{
-  margin-bottom: 20px;
-  width: 100%;
-  height: 7vh;
-
-}
-.friend-container{
-  display:flex;
+.post-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 4px;
-  margin-top: 5vh;
-  margin-bottom: 5vh;
+
+  img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+  }
 }
-.feed-container{
-  color: blue
+
+.post-description {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.person {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 8px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.person-email {
+  font-size: 0.875rem;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.people {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }

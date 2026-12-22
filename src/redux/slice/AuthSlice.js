@@ -1,37 +1,29 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { createSelector } from "reselect";
-
-export const intitialUserState = {
-	email: "",
-	password: "",
-};
 
 const initialState = {
-	loggedInUser: intitialUserState,
-	users: [],
+  currentUserEmail: null,
+  users: [], // { email, salt, passwordHash }
 };
 
- const AuthSlice = createSlice({
-	name: "AuthSlice",
-	initialState,
-	reducers: {
-		setLoginData: (state, action) => {
-			state.loggedInUser = action.payload;
-		},
-		setUsers: (state, action) => {
-			state.users = [...state.users, action.payload];
-		},
-	},
+const AuthSlice = createSlice({
+  name: "AuthSlice",
+  initialState,
+  reducers: {
+    signedUp: (state, action) => {
+      state.users.push(action.payload);
+    },
+    signedIn: (state, action) => {
+      state.currentUserEmail = action.payload;
+    },
+    signedOut: (state) => {
+      state.currentUserEmail = null;
+    },
+  },
 });
 
-export const { setLoginData, setUsers } = AuthSlice.actions;
+export const { signedUp, signedIn, signedOut } = AuthSlice.actions;
 
-export const loggedInUser = (state) => state.AuthSlice.loggedInUser;
-export const users = (state) => state.AuthSlice.users;
-
-export const selectLoginDataWithAll = createSelector([loggedInUser,users], (loggedInUser, users) => ({
-	loggedInUser,
-	users,
-}));
+export const selectCurrentUserEmail = (state) => state.AuthSlice.currentUserEmail;
+export const selectUsers = (state) => state.AuthSlice.users;
 
 export default AuthSlice.reducer;

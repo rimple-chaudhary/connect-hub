@@ -10,36 +10,29 @@ import {
   persistStore,
 } from "redux-persist";
 import storage from "redux-persist/lib/storage";
-import PostSliceReducer from "./slice/PostSlice";
-import userFriendSlicereducer from "./slice/FriendList";
-import LikesSlicereducer from "./slice/likePost"
-
 import AuthSliceReducer from "./slice/AuthSlice";
-
-const persistConfig = {
-  key: "root",
-  storage,
-};
+import FriendSliceReducer from "./slice/FriendSlice";
+import PostSliceReducer from "./slice/PostSlice";
 
 const rootReducer = combineReducers({
   AuthSlice: AuthSliceReducer,
+  FriendSlice: FriendSliceReducer,
   PostSlice: PostSliceReducer,
-  userFriend: userFriendSlicereducer,
-  LikesSlice: LikesSlicereducer,
 });
 
-const persistedReducer = persistReducer(persistConfig, rootReducer);
+export const createStore = () =>
+  configureStore({
+    reducer: persistReducer({ key: "connect-hub", storage }, rootReducer),
+    middleware: (getDefaultMiddleware) =>
+      getDefaultMiddleware({
+        serializableCheck: {
+          ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
+        },
+      }),
+  });
 
-const store = configureStore({
-  reducer: persistedReducer,
-  middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware({
-      serializableCheck: {
-        ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
-      },
-    }),
-});
+export const store = createStore();
+export const persistor = persistStore(store);
 
-const persistor = persistStore(store);
-
-export { persistor, store };
+// Earlier versions saved plain-text passwords under this key.
+storage.removeItem("persist:root");

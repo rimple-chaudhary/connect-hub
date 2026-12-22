@@ -1,40 +1,45 @@
-import { createSlice } from "@reduxjs/toolkit";
-import { compareDesc } from "date-fns";
-import { createSelector } from "reselect";
-
-export const initialPostState = {
-  title: "",
-  createdAtValue: "",
-  createdAt: "",
-  description: "",
-  createdBy: "",
-  images: [],
-};
-
-const initialState = {
-  posts: [],
-  likes: [],
-};
+import { createSelector, createSlice, nanoid } from "@reduxjs/toolkit";
+import { selectCurrentUserEmail } from "./AuthSlice";
+import { selectFriendEmails } from "./FriendSlice";
 
 const PostSlice = createSlice({
   name: "PostSlice",
-  initialState,
+  initialState: { posts: [] }, // newest first
   reducers: {
-    setPosts: (state, action) => {
-      const data = [...state.posts, action.payload];
-      state.posts = [...data].sort((a, b) =>
-        compareDesc(new Date(a.createdAt), new Date(b.createdAt))
-      );
+    postCreated: {
+      prepare: ({ title, description, images, createdBy }) => ({
+        payload: {
+          id: nanoid(),
+          title,
+          description,
+          images,
+          createdBy,
+          createdAt: new Date().toISOString(),
+          likedBy: [],
+        },
+      }),
+      reducer: (state, action) => {
+        state.posts.unshift(action.payload);
+      },
+    },
+    likeToggled: (state, action) => {
+      const { postId, email } = action.payload;
+      const post = state.posts.find(({ id }) => id === postId);
+      if (!post) return;
+      post.likedBy = post.likedBy.includes(email)
+        ? post.likedBy.filter((likedBy) => likedBy !== email)
+        : [...post.likedBy, email];
     },
   },
 });
 
-export const { setPosts, setLikes } = PostSlice.actions;
+export const { postCreated, likeToggled } = PostSlice.actions;
 
-export const posts = (state) => state.PostSlice.posts;
-
-export const selectPostDataWithAll = createSelector([posts], (posts) => ({
-  posts,
-}));
+/** The signed-in user's posts and their friends' posts. */
+export const selectFeed = createSelector(
+  [(state) => state.PostSlice.posts, selectCurrentUserEmail, selectFriendEmails],
+  (posts, email, friends) =>
+    posts.filter(({ createdBy }) => createdBy === email || friends.includes(createdBy))
+);
 
 export default PostSlice.reducer;

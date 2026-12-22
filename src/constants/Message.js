@@ -1,10 +1,9 @@
 export const VALIDATION_MESSAGES = {
-    EMAIL_VALID_MESSAGE: "The input is not valid E-mail!",
-    EMAIL_INPUT_MESSAGE: "Please input your E-mail!",
-    PASSWORD_VALID_MESSAGE: "Please input your password!",
-    PASSWORD_LENGTH_MESSAGE: "Password must be minimum 8 characters.",
-    PASSWORD_PATTERN_MESSAGE: "Password must contain at least one lowercase letter, uppercase letter, number, and special character.",
-    CONFIRM_PASSWORD_MESSAGE: "Please confirm your password!",
-    CONFIRM_PASSWORD_ERROR_MESSAGE: "The new password that you entered do not match!",
-  };
-  
+  EMAIL_VALID_MESSAGE: "Please enter a valid email address.",
+  EMAIL_INPUT_MESSAGE: "Please enter your email.",
+  PASSWORD_VALID_MESSAGE: "Please enter your password.",
+  PASSWORD_PATTERN_MESSAGE:
+    "Use at least 8 characters, with a lowercase letter, an uppercase letter, a number and a special character (@$!%*?&).",
+  CONFIRM_PASSWORD_MESSAGE: "Please confirm your password.",
+  CONFIRM_PASSWORD_ERROR_MESSAGE: "The passwords do not match.",
+};

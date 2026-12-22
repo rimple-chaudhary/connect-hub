@@ -4,25 +4,19 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import DashBoard from "../components/dashBoard/DashBoard";
 import SignIn from "../components/signIn/SignIn";
 import SignUp from "../components/signUp/SignUp";
-import { selectLoginDataWithAll } from "../redux/slice/AuthSlice";
+import { selectCurrentUserEmail } from "../redux/slice/AuthSlice";
 
 function RoutesData() {
-	const { loggedInUser } = useSelector(selectLoginDataWithAll);
+  const isSignedIn = Boolean(useSelector(selectCurrentUserEmail));
 
-	return (
-		<Routes>
-			{/* Check if the user is logged in */}
-			{loggedInUser.email && loggedInUser?.password ? (
-				<Route path="/" element={<DashBoard />} />
-			) : (
-				// Redirect to '/signin' if the user is not logged in
-				<Route path="/" element={<Navigate to="/signin" />} />
-			)}
-
-			<Route path="/signin" element={<SignIn />} />
-			<Route path="/signup" element={<SignUp />} />
-		</Routes>
-	);
+  return (
+    <Routes>
+      <Route path="/" element={isSignedIn ? <DashBoard /> : <Navigate to="/signin" replace />} />
+      <Route path="/signin" element={isSignedIn ? <Navigate to="/" replace /> : <SignIn />} />
+      <Route path="/signup" element={isSignedIn ? <Navigate to="/" replace /> : <SignUp />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
 }
 
 export default RoutesData;

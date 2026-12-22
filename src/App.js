@@ -1,27 +1,21 @@
-import './App.css';
-import RoutesData from './routes/Routes';
-import { ToastContainer} from "react-toastify";
+import React from "react";
+import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import "./common.scss"
-
+import "./common.scss";
+import RoutesData from "./routes/Routes";
 
 function App() {
   return (
-    <div className="App">
-   
-      <RoutesData/>
-   
-    
-     <ToastContainer
-        icon={true}
+    <>
+      <RoutesData />
+      <ToastContainer
         theme="colored"
         position="bottom-right"
-        autoClose={1000}
-        hideProgressBar={true}
-        closeButton={false}
+        autoClose={3000}
+        hideProgressBar
         newestOnTop
       />
-    </div>
+    </>
   );
 }
 

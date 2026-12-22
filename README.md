@@ -1,70 +1,78 @@
-# Getting Started with Create React App
+# Connect Hub (Amitié)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A small social app built with React and Redux Toolkit. People sign up, add friends, publish posts with photos and like each other's posts.
 
-## Available Scripts
+> This is a front-end demo. Accounts, friendships and posts are stored in the browser with `redux-persist`, so everyone shares one browser. Passwords are saved only as salted hashes, but this is not a substitute for server-side authentication. Only image uploads use a server.
 
-In the project directory, you can run:
+## Features
 
-### `npm start`
+- Sign up, sign in and sign out, with form validation and guarded routes
+- Send, accept and reject friend requests
+- Publish posts with up to eight images
+- A feed of your own and your friends' posts, newest first, with likes
+- Responsive layout
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Tech stack
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+| Area | Tools |
+|---|---|
+| UI | React 18, MUI 5, Ant Design 5, Sass |
+| State | Redux Toolkit, redux-persist |
+| Routing | React Router 7 |
+| Upload server | Express 4, Multer 2 |
+| Tests | Jest, Node.js test runner |
 
-### `npm test`
+## Getting started
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Requires Node.js 20 or later.
 
-### `npm run build`
+```bash
+git clone https://github.com/rimple-chaudhary/connect-hub.git
+cd connect-hub
+npm install
+npm run dev
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+`npm run dev` starts the app at <http://localhost:3000> and the upload server at <http://localhost:5000>. To try the friends features, sign up with two different email addresses in the same browser.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Run the app and the upload server together |
+| `npm start` | Run the app only. Posts without images still work. |
+| `npm run server` | Run the upload server only |
+| `npm test` | Test the state logic and password hashing in watch mode |
+| `npm run test:server` | Test the upload server |
+| `npm run build` | Create a production build in `build/` |
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Configuration
 
-### `npm run eject`
+The defaults work for local development. To change the upload address, copy `.env.example` to `.env`.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+| Variable | Used by | Default |
+|---|---|---|
+| `REACT_APP_API_URL` | App, from `.env` | `http://localhost:5000` |
+| `PORT` | Upload server, from the shell | `5000` |
+| `CLIENT_ORIGIN` | Upload server, from the shell | `http://localhost:3000` |
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Structure
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```
+server/
+├── app.js              # Express app: upload and serve images
+└── index.js            # Starts the server
+src/
+├── components/         # Auth form, dashboard, feed, people, navigation
+├── constants/          # Messages and the password pattern
+├── lib/                # Image upload and password hashing
+├── redux/
+│   ├── slice/          # Auth, friends and posts: reducers and selectors
+│   └── store.js        # Store and persistence
+└── routes/Routes.js    # Route guards
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- **State:** each slice owns its data and exports the selectors that components use. The feed is derived from posts and accepted friendships, so it is never stored twice.
+- **Uploads:** the server accepts only JPEG, PNG, GIF and WebP files of up to 5 MB. It names files itself, and accepts browser requests only from the app's origin.
 
-## Learn More
+## Author
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Rimple Chaudhary · [GitHub](https://github.com/rimple-chaudhary) · [Portfolio](https://www.rimple-chaudhary.dev)
